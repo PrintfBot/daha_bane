@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MangaVerse — Ta bibliothèque en ligne</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Serif+JP:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-jp">マンガ</span>
+        <span class="logo-text">MangaVerse</span>
+      </div>
+      <nav class="main-nav">
+        <a href="#accueil" class="nav-link active">Accueil</a>
+        <a href="#catalogue" class="nav-link">Catalogue</a>
+        <a href="#nouveautes" class="nav-link">Nouveautés</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Rechercher un manga..." />
+          <button class="search-btn" onclick="filtrerMangas()">🔍</button>
+        </div>
+        <div class="panier-btn" onclick="ouvrirPanier()">
+          🛒 <span class="panier-count" id="panierCount">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="accueil">
+    <div class="hero-bg-text">MANGA</div>
+    <div class="hero-content">
+      <p class="hero-tag">— Collection 2025 —</p>
+      <h1 class="hero-title">
+        Plonge dans<br />
+        <em>l'univers manga</em>
+      </h1>
+      <p class="hero-sub">Des milliers de titres, des classiques aux dernières sorties.</p>
+      <a href="#catalogue" class="cta-btn">Découvrir le catalogue</a>
+    </div>
+    <div class="hero-deco">
+      <div class="deco-circle c1"></div>
+      <div class="deco-circle c2"></div>
+      <div class="floating-kanji">漫</div>
+      <div class="floating-kanji k2">画</div>
+    </div>
+  </section>
+
+  <!-- ===== FILTRES ===== -->
+  <section class="filtres-section" id="catalogue">
+    <div class="section-header">
+      <h2 class="section-title">Notre <em>Catalogue</em></h2>
+      <p class="section-sub">Filtrez par genre ou parcourez tout</p>
+    </div>
+    <div class="filtres-bar">
+      <button class="filtre-btn active" onclick="filtrerParGenre('tous', this)">Tous</button>
+      <button class="filtre-btn" onclick="filtrerParGenre('shonen', this)">Shōnen</button>
+      <button class="filtre-btn" onclick="filtrerParGenre('shojo', this)">Shōjo</button>
+      <button class="filtre-btn" onclick="filtrerParGenre('seinen', this)">Seinen</button>
+      <button class="filtre-btn" onclick="filtrerParGenre('isekai', this)">Isekai</button>
+      <button class="filtre-btn" onclick="filtrerParGenre('action', this)">Action</button>
+      <button class="filtre-btn" onclick="filtrerParGenre('fantasy', this)">Fantasy</button>
+    </div>
+  </section>
+
+  <!-- ===== GRILLE MANGAS ===== -->
+  <section class="manga-grid-section">
+    <div class="manga-grid" id="mangaGrid">
+      <!-- Les cartes sont générées par JS depuis le tableau mangas[] dans app.js -->
+    </div>
+    <div class="no-result" id="noResult" style="display:none;">
+      <p>Aucun manga trouvé. 😕</p>
+    </div>
+  </section>
+
+  <!-- ===== PANIER (panneau latéral) ===== -->
+  <div class="panier-overlay" id="panierOverlay" onclick="fermerPanier()"></div>
+  <aside class="panier-panel" id="panierPanel">
+    <div class="panier-header">
+      <h3>🛒 Mon Panier</h3>
+      <button class="fermer-btn" onclick="fermerPanier()">✕</button>
+    </div>
+    <div class="panier-items" id="panierItems">
+      <p class="panier-vide">Ton panier est vide.</p>
+    </div>
+    <div class="panier-footer">
+      <div class="panier-total">
+        Total : <strong id="panierTotal">0 FCFA</strong>
+      </div>
+      <button class="checkout-btn" onclick="validerCommande()">Passer la commande</button>
+    </div>
+  </aside>
+
+  <!-- ===== MODAL DÉTAIL MANGA ===== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="fermerModal()"></div>
+  <div class="modal-detail" id="modalDetail">
+    <button class="modal-fermer" onclick="fermerModal()">✕</button>
+    <div class="modal-contenu" id="modalContenu"></div>
+  </div>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-jp">マンガ</span>
+        <span class="logo-text">MangaVerse</span>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <a href="#accueil">Accueil</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#nouveautes">Nouveautés</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>📧 contact@mangaverse.sn</p>
+        <p>📍 Dakar, Sénégal</p>
+        <p>📞 +221 77 423 85 62</p>
+      </div>
+      <div class="footer-social">
+        <h4>Suivez-nous</h4>
+        <div class="social-links">
+          <a href="https://x.com/bane_taha68403" class="social-ico" target="_blank">𝕏</a>
+          <a href="https://www.instagram.com/tahaben86?igsh=MWpxYjhiM3Y5cnU0cw%3D%3D&utm_source=qr" class="social-ico" target="_blank">IG</a>
+          <a href="https://www.tiktok.com/@cabron98?_r=1&_t=ZS-95UgzG6JCBc" class="social-ico" target="_blank">TT</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MangaVerse — Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
